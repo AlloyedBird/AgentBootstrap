@@ -45,7 +45,7 @@ Responsibilities include:
 - Mechanical testing
 - Mechanism development
 
-Refer to `knowledge/hardware/README.md` for specialized knowledge
+Refer to the [hardware index](hardware/README.md) for specialized knowledge
 and resources.
 
 ## Software and Electrical (SW/ELEC)
@@ -64,7 +64,7 @@ maintaining distinct technical responsibilities.
 - Development tooling
 - Debugging and telemetry
 
-Refer to `knowledge/software/README.md` for specialized knowledge
+Refer to the [software index](software/README.md) for specialized knowledge
 and resources.
 
 ### Electrical (ELEC)
@@ -75,7 +75,7 @@ and resources.
 - Sensor and actuator connectivity
 - Electrical troubleshooting
 
-Refer to `knowledge/electrical/README.md` for specialized knowledge
+Refer to the [electrical index](electrical/README.md) for specialized knowledge
 and resources.
 
 ## Mentorship

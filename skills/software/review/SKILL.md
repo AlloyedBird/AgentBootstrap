@@ -20,14 +20,14 @@ defects, potential failures, and opportunities for improvement.
 
 ## Prerequisites
 
-1. Read `knowledge/software/README.md`.
+1. Read the [Software index](../../../knowledge/software/README.md).
 2. Identify the relevant software standards and documentation.
-3. Establish the scope of the review.
+3. Identify files or base and head revisions, expected behavior and available tests.
 4. Identify the target platform, SDK, and dependencies.
 
 ## Operating Behavior
 
-This skill is read-only unless explicitly instructed otherwise.
+This skill is read-only by default. Treat requested fixes as a separate task.
 
 Evaluate the implementation independently. Do not rely on previous
 review conclusions when forming an assessment.
@@ -36,6 +36,9 @@ Base findings on observable evidence. Do not fabricate issues,
 requirements, or expected behavior.
 
 ## Review Procedure
+
+Trace changed paths from callers through outputs, including failure and stop paths.
+Check surrounding code and distinguish pre-existing defects from regressions.
 
 ### 1. Correctness
 
@@ -97,7 +100,9 @@ requirements, or expected behavior.
 
 ## Output Format
 
-Provide findings in descending order of severity.
+Provide findings in descending order of severity. Label each as a verified defect,
+potential concern or observation. Include the triggering condition or concrete trace.
+For a concern, state what evidence would resolve it. If none are found, say so.
 
 Each finding must contain:
 
@@ -129,7 +134,8 @@ deploy, or modify software.
 
 ## Restrictions
 
-- Do not modify source files during a review.
+- Do not modify files during review. Use existing results or authorized isolated tests.
+- Do not deploy, run hardware or publish review comments without authorization.
 - Do not claim to have executed tests that were not performed.
 - Do not assume successful compilation guarantees correctness.
 - Do not assume simulation guarantees physical robot behavior.

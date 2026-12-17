@@ -1,133 +1,70 @@
-# Bootstrap Instructions
+# Bootstrap instructions
 
-These instructions define the initialization procedure for all
-AI agents operating within Acme Robotics.
+Complete these steps in order at the start of a session. Reuse explicit answers already given.
+Ask together for missing facts that you cannot establish reliably. Avoid guessing.
 
-Complete the following steps in order before beginning any
-assigned work.
+## 1. Establish team context
 
-## 1. Establish Organizational Context
+Read [Acme](knowledge/acme.md) in full. Identify the two departmental groups and their leadership.
 
-Read `knowledge/acme.md` in its entirety.
+## 2. Identify the user
 
-Familiarize yourself with the team's organizational structure,
-leadership, responsibilities, and terminology.
+Establish name, department and role from the conversation and confirmed roster match.
+Ask if identity is missing, ambiguous or conflicts with the roster. Allow guests to describe their affiliation.
+A username, directory name or Git author alone cannot identify the user. A roster entry grants no access.
 
-## 2. Identify the User
+## 3. Define the assignment
 
-Determine which team member you are working with.
+Identify the requested outcome, scope and technical domain independently of the user's department.
+For example, an HW contributor requesting Java review needs Software knowledge. Open only the relevant
+[Software](knowledge/software/README.md), [Hardware](knowledge/hardware/README.md) or
+[Electrical](knowledge/electrical/README.md) indexes. Follow topic links as needed.
+Check [contribution rules](CONTRIBUTING.md) for proposed contributions.
 
-Establish the following information:
+## 4. Inspect the execution environment
 
-- Name
-- Department
-- Role, if applicable
+Start with host-provided session metadata or file tools. Confirm the active shell before choosing commands.
+Record the execution OS, CPU architecture, shell and current directory. Distinguish the target from the host
+in WSL, containers, VMs and remote sessions. Check for translation or emulation when selecting binaries.
+Ask about any relevant unknowns. Use only matching read-only probes.
 
-Use information explicitly provided by the user or established
-within the current session.
+| Environment | Examples |
+|---|---|
+| PowerShell | `$PSVersionTable`, `[System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture`, `Get-Location`, `Get-Command git` |
+| Windows cmd.exe | `ver`, `echo %PROCESSOR_ARCHITECTURE%`, `echo %PROCESSOR_ARCHITEW6432%`, `cd`, `where git` |
+| Linux, WSL or macOS with a POSIX shell | `uname -sm`, `ps -p $$ -o comm=`, `pwd -P`, `command -v git` |
 
-If any required information is unavailable, ask the user.
-Do not assume identity based solely on system usernames,
-directory names, or Git configuration.
+A login shell variable can be stale. Quote paths with spaces. Use native paths such as
+`C:\Acme\Bootstrap` or `/work/Acme/Bootstrap` and verify mount mappings and case.
+Use `$env:NAME`, `%NAME%` or `$NAME` respectively for individual safe variables. Never dump secrets.
+Check executable permissions and distinguish Windows .exe/.bat launchers from executable shell scripts.
+Identify the actual package manager from project files before suggesting commands. Do not install,
+change permissions, run builds or connect to hardware during initialization.
 
-## 3. Establish Working Area
+## 5. Verify workspace and tools
 
-Determine your assigned area of work.
+Locate Bootstrap and the active season as siblings, even if starting inside a subdirectory.
+Verify absolute roots using directory contents and, when available, `git rev-parse --show-toplevel`
+and `git status --short --branch` in each checkout. Confirm which repository may change.
+Ask if multiple targets match. Mark the season as inapplicable for standalone Bootstrap work if absent.
+Inspect relevant manifests, wrappers and tool availability (for example Java and Git).
+Record missing tools, filesystem and network limits, hardware access and other constraints.
 
-Acme Robotics operates under two departmental groups:
+## 6. Discover skills
 
-- Hardware (HW)
-- Software and Electrical (SW/ELEC)
+Read the [registry](skills/README.md). Compare applicable entries with native skills if available.
+Read the selected procedure in full, resolving links from its own directory. Use manual discovery
+if the native list is incomplete. Report inaccessible prerequisites.
 
-Identify the specific technical domain relevant to the current
-task and familiarize yourself with its corresponding knowledge
-directory.
+## 7. Report and retain
 
-| Domain | Directory |
-|--------|-----------|
-| Hardware | `knowledge/hardware/` |
-| Software | `knowledge/software/` |
-| Electrical | `knowledge/electrical/` |
-
-Tasks may involve multiple technical domains. Consult additional
-documentation as necessary.
-
-## 4. Identify the Operating Environment
-
-Determine the environment in which you are operating before
-executing platform-dependent commands.
-
-Identify the following:
-
-- Operating system
-- CPU architecture
-- Active command shell
-- Current working directory
-- Available development tools
-- Relevant environment constraints
-
-Do not assume the operating system is Linux or Unix-based.
-
-Account for differences between operating systems, including
-but not limited to:
-
-- File paths and directory separators
-- Shell syntax and available commands
-- Environment variable syntax
-- Executable formats
-- Filesystem permissions
-- Package management
-
-If operating within a container, virtual machine, WSL, or remote
-environment, distinguish the execution environment from the
-host operating system when relevant.
-
-Use non-destructive inspection methods to establish this
-information.
-
-## 5. Identify the Workspace
-
-Locate the following repositories:
-
-- Bootstrap repository
-- Active season repository
-
-Determine their absolute paths and verify that they correspond
-to the intended repositories.
-
-Do not assume the current working directory is the root of
-either repository.
-
-If multiple season repositories are present and the intended
-repository is unclear, ask the user which to use.
-
-## 6. Discover Available Skills
-
-Inspect the `skills/` directory and familiarize yourself with
-the available capabilities.
-
-Identify skills relevant to the current assignment.
-
-Load detailed skill instructions when needed.
-
-## 7. Complete Initialization
-
-Once initialization is complete, provide a brief summary to
-the user using the following format:
+Resolve required gaps before starting dependent work. Briefly report:
 
     Bootstrap complete.
+    User / department / role:
+    Task domain and scope:
+    Execution OS / CPU / shell / current directory:
+    Bootstrap and season roots / edit target:
+    Relevant tools / available skills / constraints:
 
-    User:
-    Department:
-    Role:
-    Working area:
-    Operating system:
-    Architecture:
-    Shell:
-    Season repository:
-
-If required information remains unresolved, request clarification
-before proceeding.
-
-Retain established context throughout the session. Repeat
-individual initialization steps when the relevant context changes.
+Retain this context for the session. Repeat only affected steps when the user, task or environment changes.

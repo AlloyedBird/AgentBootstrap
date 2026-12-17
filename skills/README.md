@@ -11,6 +11,7 @@ reference materials.
 
     skills/
     ├── README.md
+    ├── skill-creator/
     ├── software/
     │   ├── review/
     │   ├── formatting/
@@ -19,6 +20,10 @@ reference materials.
     └── electrical/
 
 ## Available Skills
+
+### Shared
+
+[Skill Creator](skill-creator/SKILL.md) turns a natural-language request into a tested, registered skill.
 
 ### Software
 
@@ -30,11 +35,11 @@ reference materials.
 
 ### Hardware
 
-No skills currently available.
+[Hardware procedures](hardware/README.md) are pending.
 
 ### Electrical
 
-No skills currently available.
+[Electrical procedures](electrical/README.md) are pending.
 
 ## Skill Discovery
 
@@ -48,6 +53,32 @@ Before beginning a task:
 Multiple skills may be applicable to a single task.
 
 Avoid loading unrelated skills or supporting resources.
+
+### OpenCode V2 from a season checkout
+
+A sibling is outside automatic ancestor discovery. From the season root, merge this example
+into a local `opencode.json` or `opencode.jsonc` if desired. Preserve other settings and skill sources.
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["../Bootstrap/skills"]
+}
+```
+
+The path resolves from the active working directory. For launches elsewhere, use the absolute
+skills directory visible to the process (for example `C:/Acme/Bootstrap/skills` on Windows).
+Keep personal paths and OpenRouter credentials out of Git. Provider selection is separate.
+
+Start a new session, initialize via the [instructions](../bootstrap_instructions.md), and ask
+the agent to load `review` with the skill tool and identify its source and read-only rule.
+Check that the path is Bootstrap's. Nested folders use the leaf ID, so a different source can
+shadow a skill. A source-root Markdown file may also be scanned. Treat this index as navigation.
+If the version, permissions or IDs differ, use the manual steps above with the exact file path.
+If sibling reads are blocked, request access or the relevant files.
+
+See [OpenCode skill discovery and IDs](https://opencode.ai/docs/skills/) and
+[configuration](https://opencode.ai/docs/config/). Older clients may use a different schema.
 
 ## Skill Execution
 

@@ -3,6 +3,8 @@
 Acme Robotics (FTC #8367) is a student-led FIRST Tech Challenge
 team based in Northern California.
 
+**Current season:** BioBuzz (2026–2027).
+
 The team is responsible for the design, manufacturing, programming,
 electrical integration, testing, and operation of its competition
 robots.

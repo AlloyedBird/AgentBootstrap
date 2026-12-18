@@ -11,7 +11,7 @@ Acme/
 ├── Bootstrap/
 │   ├── knowledge/   Team context and standards
 │   └── skills/      Procedures and templates
-└── BioBuzz/         Example season checkout
+└── BioBuzz/         2026–2027 season checkout
 ```
 
 From the season root, ask the agent to read `../Bootstrap/bootstrap_instructions.md` and initialize.
